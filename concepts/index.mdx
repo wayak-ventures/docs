@@ -1,0 +1,71 @@
+---
+title: "Why Wayak"
+description: "An agentic platform for organizations that run on data"
+---
+
+Large organizations sit on enormous amounts of data spread across dozens of systems — databases, data warehouses, SaaS tools, file shares, internal wikis. The people who need answers from that data rarely have direct access, and when they do, it takes too long. They file tickets, wait for analysts, or build one-off dashboards that go stale in weeks.
+
+Wayak changes that equation. It connects an AI agent to all of your company's data — structured and unstructured — and gives it the business context to navigate that data the way your best people do. No tickets. No waiting. Just ask.
+
+## Who Wayak is built for
+
+Wayak is designed for organizations where:
+
+- **Data is everywhere** — spread across multiple databases, APIs, SaaS tools, and document repositories
+- **Teams need answers fast** — decisions can't wait for a data team backlog
+- **Automation is a priority** — recurring reports, alerts, and workflows consume too much manual effort
+- **AI adoption matters** — leadership wants to deploy AI where it creates real operational leverage, not just novelty
+
+If your company has more data than it can act on, Wayak is how you close that gap.
+
+## What makes Wayak different
+
+Most AI data tools do one thing — answer a question from a single database. Wayak is a full platform:
+
+<CardGroup cols={2}>
+
+<Card title="Unified data access" icon="database" href="/concepts/data-platform/lakehouse">
+  Connect every data source your organization uses — databases, APIs, file uploads, and unstructured documents — into one platform.
+</Card>
+
+<Card title="Business-grade accuracy" icon="brain" href="/concepts/ontology/index">
+  The ontology encodes your business logic so the agent computes metrics, joins tables, and interprets terminology correctly — every time.
+</Card>
+
+<Card title="Agents that act" icon="robot" href="/concepts/agents/index">
+  Wayak agents don't just answer questions. They connect to your tools, execute skills, and work across your entire data estate.
+</Card>
+
+<Card title="Automation at scale" icon="clock" href="/concepts/playbooks/what-is-a-playbook">
+  Playbooks turn repeatable work into automated workflows — reports, alerts, data checks, onboarding flows — running reliably without manual effort.
+</Card>
+
+</CardGroup>
+
+## The platform at a glance
+
+```mermaid placement="center"
+flowchart TB
+    team[Your Team] --> agents[AI Agents]
+
+    subgraph intelligence[Intelligence Layer]
+        direction LR
+        ontology[Ontology\nMetrics · Terms · Joins]
+        playbooks[Playbooks\nAutomated Workflows]
+        skills[Skills\nReusable Actions]
+    end
+
+    agents --> intelligence
+
+    subgraph data[Data Platform]
+        direction LR
+        db[Databases]
+        api[APIs]
+        lake[Lakehouse]
+        kb[Knowledge Bases]
+    end
+
+    intelligence --> data
+```
+
+Dive into each section to understand how the pieces work and how to get the most out of them.

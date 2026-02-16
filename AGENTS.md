@@ -1,12 +1,9 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> For Mintlify product knowledge (components, configuration, writing standards),
-> install the Mintlify skill: `npx skills add https://mintlify.com/docs`
-
 # Documentation project instructions
 
 ## About this project
 
-- This is a documentation site built on [Mintlify](https://mintlify.com)
+- This is the Wayak documentation site built on [Mintlify](https://mintlify.com)
+- Wayak is an agentic data and automation platform
 - Pages are MDX files with YAML frontmatter
 - Configuration lives in `docs.json`
 - Run `mint dev` to preview locally
@@ -14,12 +11,13 @@
 
 ## Terminology
 
-<!-- Add product-specific terms and preferred usage -->
-<!-- Example: Use "workspace" not "project", "member" not "user" -->
+- Use "data source" not "connector" or "integration"
+- Use "knowledge space" not "document store" or "file repository"
+- Use "semantic layer" not "business logic layer" or "metadata layer"
+- Use "agent" not "chatbot" or "AI assistant"
+- Use "lakehouse" for the built-in file storage, not "data lake" or "file store"
 
 ## Style preferences
-
-<!-- Add any project-specific style rules below -->
 
 - Use active voice and second person ("you")
 - Keep sentences concise — one idea per sentence
@@ -29,5 +27,5 @@
 
 ## Content boundaries
 
-<!-- Define what should and shouldn't be documented -->
-<!-- Example: Don't document internal admin features -->
+- Focus on quickstart tutorials and concepts, not deep technical/API documentation
+- Write for platform users, not developers building on top of Wayak

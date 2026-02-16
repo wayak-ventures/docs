@@ -1,0 +1,59 @@
+---
+title: "What is an ontology?"
+description: "How Wayak's semantic layer teaches AI to understand your data like your team does"
+---
+
+An ontology is the map of your business logic. It's how you teach Wayak's agent to understand your data the same way a person at your company would — what things are called, how they relate, and what they mean.
+
+In Wayak, the ontology is the semantic layer. It sits between your raw data and the AI agent, translating business language into precise data operations.
+
+## Why you need one
+
+Databases don't speak business language. A table called `txn_ledger` with a column `amt_net_usd` means nothing to an AI without context. Your team knows that "revenue" means `SUM(amt_net_usd) WHERE txn_type = 'sale'` — the ontology encodes that knowledge.
+
+Without an ontology, the agent guesses. With one, it answers with the same precision as your best analyst.
+
+## The building blocks
+
+The ontology is made up of several components that work together:
+
+<CardGroup cols={2}>
+
+<Card title="Objects" icon="cube" href="/concepts/ontology/objects">
+  The core entities in your business — customers, orders, products, employees.
+</Card>
+
+<Card title="Dimensions" icon="layer-group" href="/concepts/ontology/dimensions">
+  The attributes that describe and categorize your objects — region, status, tier.
+</Card>
+
+<Card title="Entities" icon="id-card" href="/concepts/ontology/entities">
+  Specific instances and how they're identified and resolved across data sources.
+</Card>
+
+<Card title="Metrics" icon="chart-line" href="/concepts/ontology/metrics">
+  The calculations your team cares about — revenue, churn, conversion rate.
+</Card>
+
+<Card title="Views" icon="chart-bar" href="/concepts/ontology/views">
+  Standalone charts and tables that visualize specific slices of your data.
+</Card>
+
+<Card title="Dashboards" icon="grid-2" href="/concepts/ontology/dashboards">
+  Collections of views assembled into a single, shareable page.
+</Card>
+
+</CardGroup>
+
+## How it all fits together
+
+```
+Objects (what exists)
+  └── Dimensions (how it's categorized)
+  └── Entities (how it's identified)
+  └── Metrics (how it's measured)
+        └── Views (how it's visualized)
+              └── Dashboards (how it's presented)
+```
+
+The agent uses this hierarchy to navigate from a user's question down to the exact data operation needed to answer it.
