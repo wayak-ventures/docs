@@ -22,6 +22,7 @@
             "pages": [
               "quickstart/chat-with-your-data",
               "quickstart/build-semantic-layer",
+              "quickstart/build-a-dashboard",
               "quickstart/automate-a-report"
             ]
           }
