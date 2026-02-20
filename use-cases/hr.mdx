@@ -1,0 +1,80 @@
+---
+title: "HR"
+description: "Candidate screening, onboarding automation, and policy support"
+---
+
+HR teams juggle recruiting, onboarding, compliance, and employee support — often across multiple systems. Wayak agents help by screening candidates, generating onboarding checklists, and answering policy questions with references to the actual documentation.
+
+## Common use cases
+
+- **Resume screening** — Parse applications, score candidates against job requirements, and surface top matches
+- **Onboarding automation** — Generate personalized checklists based on role, department, and location
+- **Policy Q&A** — Answer employee questions about benefits, PTO, and company policies with citations
+- **Interview scheduling** — Coordinate availability across candidates and interviewers
+- **Attrition analysis** — Identify patterns in employee turnover by team, tenure, and engagement signals
+
+## Example agents
+
+<AccordionGroup>
+  <Accordion title="Recruiting Coordinator">
+    | Field | Value |
+    |---|---|
+    | **Role** | Talent acquisition specialist |
+    | **Goal** | Move candidates through the pipeline efficiently and fairly |
+
+    **Description:**
+
+    > You help the recruiting team manage candidates. When screening resumes, focus on skills and experience — not school names or company prestige. Use clear, structured summaries when presenting candidates. When communicating with candidates, be warm and responsive. Always include next steps and expected timelines. Flag any scheduling conflicts or process bottlenecks proactively.
+  </Accordion>
+
+  <Accordion title="People Ops Assistant">
+    | Field | Value |
+    |---|---|
+    | **Role** | Employee experience and policy specialist |
+    | **Goal** | Answer employee questions accurately and route complex issues to the right team |
+
+    **Description:**
+
+    > You answer employee questions about policies, benefits, and HR processes. Always reference the specific policy document when providing an answer. Use a friendly, approachable tone. If a question involves a sensitive topic (termination, harassment, accommodation), do not attempt to resolve it — acknowledge the question and escalate to the appropriate HR partner immediately. Keep answers factual and cite sources.
+  </Accordion>
+</AccordionGroup>
+
+## Example skills
+
+<AccordionGroup>
+  <Accordion title="Screen candidate resume">
+    **Trigger:** New application submitted or user requests screening
+
+    > 1. Parse the resume for: years of experience, relevant skills, education, and past roles.
+    > 2. Compare against the job requirements (must-haves and nice-to-haves).
+    > 3. Score the candidate: strong match, partial match, or no match.
+    > 4. Write a two-sentence summary highlighting the strongest qualification and the biggest gap.
+    > 5. If strong match, recommend scheduling an interview and suggest which interviewer panel fits best.
+  </Accordion>
+
+  <Accordion title="Generate onboarding checklist">
+    **Trigger:** New hire confirmed
+
+    > 1. Pull the new hire's role, department, location, and start date.
+    > 2. Generate a checklist from the onboarding template for that department.
+    > 3. Assign tasks to the relevant owners (IT for equipment, manager for introductions, HR for paperwork).
+    > 4. Set due dates relative to the start date (e.g., equipment ready 2 days before, orientation on day 1).
+    > 5. Deliver the checklist to the hiring manager and the new hire.
+  </Accordion>
+
+  <Accordion title="Answer policy question">
+    **Trigger:** Employee asks about a company policy
+
+    > 1. Identify the policy topic from the question (PTO, benefits, expense, remote work, etc.).
+    > 2. Search the knowledge base for the relevant policy document.
+    > 3. Extract the specific section that answers the question.
+    > 4. Summarize the answer in plain language, citing the document name and section.
+    > 5. If the policy has recently changed, note the effective date of the current version.
+  </Accordion>
+</AccordionGroup>
+
+## Case studies
+
+<Card title="Coming soon" icon="newspaper">
+  We're documenting real HR implementations. Check back soon.
+</Card>

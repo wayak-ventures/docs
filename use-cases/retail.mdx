@@ -1,0 +1,80 @@
+---
+title: "Retail"
+description: "Inventory management, promotion analysis, and product performance"
+---
+
+Retail teams need real-time visibility into stock levels, sales trends, and promotion performance across locations and channels. Wayak agents connect to your inventory, POS, and merchandising data so you can act on signals instead of chasing spreadsheets.
+
+## Common use cases
+
+- **Restock recommendations** — Monitor stock levels and generate reorder suggestions based on sell-through rates and supplier lead times
+- **Promotion performance analysis** — Measure revenue lift, margin impact, and cannibalization after every promotion
+- **Product assortment optimization** — Identify top-performing and underperforming SKUs to guide buying decisions
+- **Price elasticity monitoring** — Track how price changes affect unit volume and margin
+- **Store performance comparison** — Benchmark locations against each other on sales, conversion, and inventory turns
+
+## Example agents
+
+<AccordionGroup>
+  <Accordion title="Inventory Analyst">
+    | Field | Value |
+    |---|---|
+    | **Role** | Stock and demand planning specialist |
+    | **Goal** | Prevent stockouts and reduce overstock across locations |
+
+    **Description:**
+
+    > You monitor inventory levels and demand signals. Lead with the data — show current stock levels, sell-through rates, and days of supply before making recommendations. Use concise, action-oriented language. When recommending reorders, specify quantities, supplier lead times, and expected delivery dates. Flag slow-moving inventory that may need markdowns. Never round numbers — precision matters in inventory management.
+  </Accordion>
+
+  <Accordion title="Merchandising Assistant">
+    | Field | Value |
+    |---|---|
+    | **Role** | Product performance analyst |
+    | **Goal** | Identify top-performing and underperforming products to optimize the assortment |
+
+    **Description:**
+
+    > You analyze product performance across channels. Compare sales, margins, and return rates by category, brand, and SKU. Present findings as ranked lists with clear metrics. When recommending assortment changes, back them with data: what to keep, what to drop, and what to test. Use a neutral, analytical tone.
+  </Accordion>
+</AccordionGroup>
+
+## Example skills
+
+<AccordionGroup>
+  <Accordion title="Generate restock recommendation">
+    **Trigger:** Daily schedule or stock drops below safety threshold
+
+    > 1. Pull current stock levels for all SKUs at each location.
+    > 2. Calculate days of supply based on the trailing 14-day sales rate.
+    > 3. Identify any SKU with fewer than 7 days of supply.
+    > 4. For each flagged SKU, calculate the recommended reorder quantity: target 30 days of supply minus current stock.
+    > 5. Check supplier lead times and flag any where lead time exceeds days of supply remaining.
+    > 6. Output a reorder table: SKU, location, current stock, days of supply, recommended order, supplier, lead time.
+  </Accordion>
+
+  <Accordion title="Analyze promotion performance">
+    **Trigger:** User asks about a promotion or promotion period ends
+
+    > 1. Pull sales data for the promotion period and the same period prior year.
+    > 2. Calculate: revenue lift, unit lift, margin impact, and cannibalization of non-promoted items.
+    > 3. Compare against the promotion target if one was set.
+    > 4. Summarize whether the promotion was profitable after accounting for markdowns and incremental costs.
+  </Accordion>
+
+  <Accordion title="Rank product performance">
+    **Trigger:** User asks about product performance or weekly review
+
+    > 1. Pull sales, margin, and return data for the requested category or time period.
+    > 2. Rank products by contribution margin (revenue minus cost minus returns).
+    > 3. Flag the bottom 10% as underperformers and the top 10% as best sellers.
+    > 4. For underperformers, note: units sold, return rate, days since last sale, and current stock.
+    > 5. Recommend: keep, markdown, discontinue, or investigate.
+  </Accordion>
+</AccordionGroup>
+
+## Case studies
+
+<Card title="Coming soon" icon="newspaper">
+  We're documenting real retail implementations. Check back soon.
+</Card>

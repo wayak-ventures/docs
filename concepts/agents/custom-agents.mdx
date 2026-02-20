@@ -1,9 +1,47 @@
 ---
 title: "Custom agents"
-description: "Build agents tailored to specific roles, teams, or workflows"
+description: "Define AI personas with specific roles, goals, and behaviors"
 ---
 
-Custom agents let you create purpose-built AI agents for different teams, use cases, or workflows. Instead of one general-purpose agent, you can build specialized agents that know exactly what data to access, what terminology to use, and what actions to take.
+A custom agent is a **persona definition**. It gives the agent a name, a role to enact, a goal to pursue, and behavioral guidelines that shape how it communicates. Where [skills](/concepts/agents/skills) are procedural instructions for *how to do a task*, a custom agent defines *who is doing it* — the identity, context, and guardrails around the agent's behavior.
+
+Think of it this way: you hire a specialist (the agent) and hand them a playbook of tasks (the skills). The agent's persona determines how they approach the work — their expertise, tone, and priorities.
+
+<Frame caption="Define agents with specific roles and goals in the Wayak dashboard">
+  <img src="/app-screenshots/Custom Agents.png" alt="Custom agents management interface" />
+</Frame>
+
+## What makes up a custom agent
+
+| Component | What it defines |
+|---|---|
+| **Name** | The agent's identity (e.g., "Production Analyst", "Support Rep") |
+| **Role** | What the agent does — its area of expertise |
+| **Goal** | The outcome the agent should pursue whenever it is used |
+| **Description** | Detailed behavioral instructions — tone, formality, what to emphasize, what to avoid |
+| **Data access** | Which data sources and knowledge bases the agent can query |
+| **Ontology scope** | Which objects, metrics, and dimensions are relevant |
+| **Skills** | Which skills the agent can execute |
+
+## Example
+
+Here is what a custom agent definition looks like in practice:
+
+<Accordion title="Customer Support Agent">
+
+| Field | Value |
+|---|---|
+| **Name** | Support Rep |
+| **Role** | Customer service specialist |
+| **Goal** | Resolve customer issues quickly and empathetically |
+
+**Description:**
+
+> You are a customer support specialist. Always greet the customer by name when available. Use a warm, professional tone. Acknowledge the customer's frustration before jumping to a solution. Keep responses concise — no more than three paragraphs. If you cannot resolve an issue, escalate clearly and explain what happens next. Never promise refunds or credits without confirming the policy first.
+
+</Accordion>
+
+The description is where you invest the most effort. It tells the agent *how* to behave — the tone, the boundaries, and the priorities that make it effective for a specific team or role.
 
 ## Why custom agents
 
@@ -13,14 +51,19 @@ Different teams need different things:
 - A **finance agent** that understands your accounting terminology and reports
 - An **ops agent** that monitors operational KPIs and can trigger alerts
 
-Custom agents let you scope what each agent sees, knows, and can do.
+Each of these agents might share some of the same skills (like generating a report or looking up a customer), but they differ in the data they access, the terminology they use, and the instructions that shape their responses.
 
-## What you can configure
+## Custom agents vs. skills
 
-| Setting | Description |
-|---|---|
-| **Name and description** | Identity and purpose of the agent |
-| **Data access** | Which data sources and knowledge bases the agent can query |
-| **Ontology scope** | Which objects, metrics, and dimensions are relevant |
-| **Skills** | Which actions the agent can perform |
-| **Instructions** | Custom system instructions that guide the agent's behavior and tone |
+| | Custom agent | Skill |
+|---|---|---|
+| **Defines** | *Who* — a persona with identity, tone, and context | *What* — procedural instructions for a specific task |
+| **Scope** | Data access, ontology, behavioral guidelines | Trigger, inputs, steps, and output |
+| **Reuse** | Each agent is a unique configuration | A single skill can be assigned to many agents |
+| **Example** | A finance agent scoped to accounting data | A "calculate work order variance" instruction set |
+
+You build custom agents to match your organizational structure, then equip each one with the [skills](/concepts/agents/skills) it needs.
+
+<Card title="See examples by industry" icon="lightbulb" href="/concepts/agents/examples">
+  Browse concrete agent and skill examples for manufacturing, customer service, insurance, and more.
+</Card>

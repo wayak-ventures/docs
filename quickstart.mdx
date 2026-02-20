@@ -5,9 +5,11 @@ description: "Get your data connected and your first agent conversation running"
 
 Get Wayak up and running in three steps: connect a data source, set up a knowledge space, and ask your first question.
 
+---
+
 <Steps>
 
-<Step title="Connect a data source">
+<Step title="Connect a data source" icon="database">
   Start by connecting your first data source. This gives the agent access to your structured data.
 
   1. Navigate to **Data Sources** in the Wayak dashboard
@@ -15,10 +17,14 @@ Get Wayak up and running in three steps: connect a data source, set up a knowled
   3. Enter your connection details and test the connection
   4. Wayak automatically introspects your schema
 
+  <Frame caption="Upload files directly through the Wayak dashboard">
+    <img src="/app-screenshots/Upload Data.png" alt="Wayak data upload interface" />
+  </Frame>
+
   <Tip>The built-in lakehouse is the fastest way to get started — just drag and drop a CSV or Excel file.</Tip>
 </Step>
 
-<Step title="Create a knowledge space">
+<Step title="Create a knowledge space" icon="book-open">
   Upload your unstructured documents so the agent can search and read them.
 
   1. Navigate to **Knowledge Spaces** in the dashboard
@@ -26,34 +32,72 @@ Get Wayak up and running in three steps: connect a data source, set up a knowled
   3. Upload your documents (PDFs, reports, presentations, etc.)
   4. Wayak indexes the content automatically
 
-  Your documents are now searchable by the agent.
+  <Info>Your documents are now searchable by the agent. It can find specific passages, summarize content, and answer questions grounded in your actual docs.</Info>
 </Step>
 
-<Step title="Ask your first question">
+<Step title="Ask your first question" icon="message-bot">
   Open the Wayak chat and ask a question about your data. The agent uses your connected data sources, knowledge spaces, and semantic layer to find the answer.
 
+  <Frame caption="The Wayak chat interface with quick-start prompt cards">
+    <img src="/app-screenshots/Chat.png" alt="Wayak chat interface" />
+  </Frame>
+
   Try something like:
-  - "What were our top 10 customers by revenue last quarter?"
-  - "Summarize the key points from the Q3 board deck"
-  - "How many new accounts were created this month?"
+
+  <AccordionGroup>
+    <Accordion title="Structured data questions">
+      - "What were our top 10 customers by revenue last quarter?"
+      - "How many new accounts were created this month?"
+      - "Show me the average order value by region for the past 6 months"
+    </Accordion>
+    <Accordion title="Document questions">
+      - "Summarize the key points from the Q3 board deck"
+      - "What does our expense policy say about international travel?"
+      - "Find any mention of pricing changes in the sales playbook"
+    </Accordion>
+    <Accordion title="Follow-up questions">
+      - "Break that down by quarter"
+      - "Which of those customers churned?"
+      - "Show me a chart instead"
+    </Accordion>
+  </AccordionGroup>
 </Step>
 
 </Steps>
 
-## Next steps
+---
 
-<CardGroup cols={2}>
+## Keep going
 
-<Card title="Data sources" icon="database" href="/concepts/data-sources">
-  Learn about the different types of data connections.
-</Card>
+<Tabs>
+  <Tab title="Tutorials" icon="graduation-cap">
+    <CardGroup cols={2}>
+      <Card title="Chat with your data" icon="message-bot" href="/quickstart/chat-with-your-data">
+        Walk through a full data conversation from start to finish.
+      </Card>
+      <Card title="Build a semantic layer" icon="brain" href="/quickstart/build-semantic-layer">
+        Define metrics, entities, and relationships the agent can use.
+      </Card>
+      <Card title="Automate a report" icon="clock" href="/quickstart/automate-a-report">
+        Create a playbook that generates and delivers a report on schedule.
+      </Card>
+    </CardGroup>
+  </Tab>
 
-<Card title="Knowledge spaces" icon="book-open" href="/concepts/knowledge-spaces">
-  Understand how document indexing and retrieval works.
-</Card>
-
-<Card title="Semantic layer" icon="brain" href="/concepts/semantic-layer">
-  Define business metrics and teach the agent your terminology.
-</Card>
-
-</CardGroup>
+  <Tab title="Concepts" icon="lightbulb">
+    <CardGroup cols={2}>
+      <Card title="Data platform" icon="database" href="/concepts/data-platform/lakehouse">
+        Learn about databases, APIs, the lakehouse, and knowledge bases.
+      </Card>
+      <Card title="Ontology" icon="brain" href="/concepts/ontology/index">
+        Understand objects, metrics, dimensions, and the semantic layer.
+      </Card>
+      <Card title="Agents" icon="robot" href="/concepts/agents/index">
+        Build custom agents with specific roles, skills, and data access.
+      </Card>
+      <Card title="Playbooks" icon="clock" href="/concepts/playbooks/what-is-a-playbook">
+        Automate workflows that chain skills and logic together.
+      </Card>
+    </CardGroup>
+  </Tab>
+</Tabs>
