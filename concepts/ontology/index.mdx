@@ -7,17 +7,35 @@ An ontology is the map of your business logic. It's how you teach Wayak's agent 
 
 In Wayak, the ontology is the semantic layer. It sits between your raw data and the AI agent, translating business language into precise data operations.
 
+<Frame caption="Define semantic objects — entities, dimensions, and relationships — in the ontology">
+  <img src="/app-screenshots/Semantic Objects.png" alt="Wayak semantic objects interface" />
+</Frame>
+
+---
+
 ## Why you need one
 
-Databases don't speak business language. A table called `txn_ledger` with a column `amt_net_usd` means nothing to an AI without context. Your team knows that "revenue" means `SUM(amt_net_usd) WHERE txn_type = 'sale'` — the ontology encodes that knowledge.
+<Columns cols={2}>
+  <div>
+    ### Without an ontology
 
-Without an ontology, the agent guesses. With one, it answers with the same precision as your best analyst.
+    <Warning>The agent guesses. A table called `txn_ledger` with a column `amt_net_usd` means nothing without context. Results are inconsistent and unreliable.</Warning>
+  </div>
+
+  <div>
+    ### With an ontology
+
+    <Check>The agent answers with the same precision as your best analyst. It knows "revenue" means `SUM(amt_net_usd) WHERE txn_type = 'sale'` and applies that consistently.</Check>
+  </div>
+</Columns>
+
+---
 
 ## The building blocks
 
-The ontology is made up of several components that work together:
+The ontology is made up of six components that work together in a hierarchy:
 
-<CardGroup cols={2}>
+<CardGroup cols={3}>
 
 <Card title="Objects" icon="cube" href="/concepts/ontology/objects">
   The core entities in your business — customers, orders, products, employees.
@@ -45,15 +63,19 @@ The ontology is made up of several components that work together:
 
 </CardGroup>
 
+---
+
 ## How it all fits together
 
-```
-Objects (what exists)
-  └── Dimensions (how it's categorized)
-  └── Entities (how it's identified)
-  └── Metrics (how it's measured)
-        └── Views (how it's visualized)
-              └── Dashboards (how it's presented)
+```mermaid placement="center"
+flowchart TD
+    objects[Objects\nCustomers · Orders · Products] --> dimensions[Dimensions\nRegion · Status · Tier]
+    objects --> entities[Entities\nIdentity Resolution]
+    objects --> metrics[Metrics\nRevenue · Churn · Conversion]
+    metrics --> views[Views\nCharts · Tables]
+    views --> dashboards[Dashboards\nShareable Pages]
 ```
 
 The agent uses this hierarchy to navigate from a user's question down to the exact data operation needed to answer it.
+
+<Tip>Start by defining your most important [objects](/concepts/ontology/objects) and [metrics](/concepts/ontology/metrics) — those two alone give the agent enough context to answer most business questions accurately.</Tip>

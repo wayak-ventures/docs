@@ -5,6 +5,10 @@ description: "The agentic data and automation platform"
 
 Wayak is an agentic data and automation platform. Connect all your company's data, talk to it in plain language, and automate the work that keeps your teams busy.
 
+<Frame caption="Chat with your data in plain language">
+  <img src="/app-screenshots/Chat.png" alt="Wayak chat interface" />
+</Frame>
+
 <CardGroup cols={3}>
 
 <Card title="Connect your data" icon="database" href="/quickstart">
@@ -21,42 +25,135 @@ Wayak is an agentic data and automation platform. Connect all your company's dat
 
 </CardGroup>
 
+---
+
 ## How it works
 
 <Steps>
 
-<Step title="Connect your data">
-  Bring in everything — databases, APIs, spreadsheets, PDFs, internal docs. Wayak connects to your data wherever it lives and makes it all accessible to an AI agent. Upload a CSV or plug in a data warehouse. It all works the same way.
+<Step title="Connect your data" icon="plug">
+  Bring in everything — databases, APIs, spreadsheets, PDFs, internal docs. Wayak connects to your data wherever it lives. Upload a CSV or plug in a data warehouse — it all works the same way.
 </Step>
 
-<Step title="Chat with your data">
-  Ask questions in plain language and get answers from your actual data. The agent queries your databases, searches your documents, and uses your business definitions to give you accurate, consistent results. No SQL. No tickets. Just ask.
+<Step title="Teach it your language" icon="brain">
+  Define your business metrics, terminology, and relationships in the ontology. The agent learns what "revenue" means, how to calculate churn, and which tables to join — so it answers with the same precision as your best analyst.
 </Step>
 
-<Step title="Automate forever">
-  Once you know what questions matter, automate them. Build playbooks that generate reports, send alerts, and run workflows on a schedule — so the work gets done without anyone having to ask.
+<Step title="Chat with your data" icon="message-bot">
+  Ask questions in plain language and get answers from your actual data. No SQL. No tickets. No waiting for the data team. Just ask.
+</Step>
+
+<Step title="Automate forever" icon="clock">
+  Build playbooks that generate reports, send alerts, and run workflows on a schedule — so the work gets done without anyone having to ask.
 </Step>
 
 </Steps>
 
+---
+
+## Why Wayak
+
+<Columns cols={2}>
+  <div>
+    ### Unified data access
+
+    Connect every data source your organization uses — databases, APIs, file uploads, and unstructured documents — into one platform. No more switching between tools to get a complete picture.
+
+    <Card title="Explore data sources" icon="arrow-right" href="/concepts/data-platform/lakehouse" horizontal />
+  </div>
+
+  <div>
+    ### Business-grade accuracy
+
+    The ontology encodes your business logic so the agent computes metrics, joins tables, and interprets terminology correctly — every time. No hallucinated numbers.
+
+    <Card title="Explore the ontology" icon="arrow-right" href="/concepts/ontology/index" horizontal />
+  </div>
+</Columns>
+
+<Columns cols={2}>
+  <div>
+    ### Agents that act
+
+    Wayak agents don't just answer questions. They connect to your tools, execute skills, and work across your entire data estate. Build specialized agents for each team.
+
+    <Card title="Explore agents" icon="arrow-right" href="/concepts/agents/index" horizontal />
+  </div>
+
+  <div>
+    ### Automation at scale
+
+    Playbooks turn repeatable work into automated workflows — reports, alerts, data checks, onboarding flows — running reliably without manual effort.
+
+    <Card title="Explore playbooks" icon="arrow-right" href="/concepts/playbooks/what-is-a-playbook" horizontal />
+  </div>
+</Columns>
+
+---
+
 ## Explore the platform
 
-<CardGroup cols={2}>
+<Tabs>
+  <Tab title="Get started" icon="rocket">
+    Jump right in with a hands-on tutorial.
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  Get up and running in minutes.
-</Card>
+    <CardGroup cols={2}>
+      <Card title="Quickstart" icon="play" href="/quickstart">
+        Connect a data source and ask your first question in minutes.
+      </Card>
+      <Card title="Chat with your data" icon="message-bot" href="/quickstart/chat-with-your-data">
+        Walk through a full data conversation from start to finish.
+      </Card>
+      <Card title="Build a semantic layer" icon="brain" href="/quickstart/build-semantic-layer">
+        Define metrics, entities, and relationships the agent can use.
+      </Card>
+      <Card title="Automate a report" icon="clock" href="/quickstart/automate-a-report">
+        Create a playbook that generates and delivers a report on schedule.
+      </Card>
+    </CardGroup>
+  </Tab>
 
-<Card title="Concepts" icon="lightbulb" href="/concepts/index">
-  Understand how the platform is designed and why.
-</Card>
+  <Tab title="Understand concepts" icon="lightbulb">
+    Learn how the platform is designed and why.
 
-<Card title="Use cases" icon="briefcase" href="/use-cases/index">
-  See real-world scenarios where Wayak delivers.
-</Card>
+    <CardGroup cols={2}>
+      <Card title="Data platform" icon="database" href="/concepts/data-platform/lakehouse">
+        Databases, APIs, the lakehouse, and knowledge bases.
+      </Card>
+      <Card title="Ontology" icon="brain" href="/concepts/ontology/index">
+        Objects, metrics, dimensions, and the semantic layer.
+      </Card>
+      <Card title="Agent space" icon="robot" href="/concepts/agents/index">
+        Custom agents, skills, and app integrations.
+      </Card>
+      <Card title="Playbooks" icon="clock" href="/concepts/playbooks/what-is-a-playbook">
+        Automated workflows that chain skills and logic together.
+      </Card>
+    </CardGroup>
+  </Tab>
 
-<Card title="Blog" icon="newspaper" href="/blog/index">
-  News and insights from the Wayak team.
-</Card>
+  <Tab title="See use cases" icon="briefcase">
+    Explore how teams in different industries use Wayak.
 
-</CardGroup>
+    <CardGroup cols={3}>
+      <Card title="Manufacturing" icon="industry" href="/use-cases/manufacturing">
+        Production costs, quality, shift performance.
+      </Card>
+      <Card title="Customer service" icon="headset" href="/use-cases/customer-service">
+        Email drafting, ticket classification, customer insights.
+      </Card>
+      <Card title="Insurance" icon="shield-halved" href="/use-cases/insurance">
+        Claims intake, reserves, fraud detection.
+      </Card>
+      <Card title="HR" icon="users" href="/use-cases/hr">
+        Recruiting, onboarding, policy support.
+      </Card>
+      <Card title="Retail" icon="store" href="/use-cases/retail">
+        Inventory, promotions, product assortment.
+      </Card>
+      <Card title="Logistics" icon="truck" href="/use-cases/logistics">
+        Route optimization, shipment tracking, exceptions.
+      </Card>
+    </CardGroup>
+  </Tab>
+</Tabs>

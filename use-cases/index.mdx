@@ -1,14 +1,162 @@
 ---
 title: "Use cases"
-description: "See how teams use Wayak to work with their data"
+description: "See how teams use Wayak across industries"
 ---
 
-Explore real-world scenarios where Wayak helps teams get answers, automate workflows, and make better decisions from their data.
+Explore how Wayak helps teams across industries get answers, automate workflows, and make better decisions from their data. Each industry page includes common use cases, example agents, and example skills you can adapt.
 
-<CardGroup cols={2}>
+---
 
-<Card title="Coming soon" icon="hammer">
-  We're building out use case guides. Check back soon.
-</Card>
+## Pick your industry
 
-</CardGroup>
+<Tabs>
+  <Tab title="Manufacturing" icon="industry">
+    Monitor production costs, track quality, and optimize shift performance with agents that understand your ERP and production data.
+
+    <CardGroup cols={2}>
+      <Card title="Work order cost tracking" icon="calculator">
+        Compare estimated vs. actual costs and flag overruns before they compound.
+      </Card>
+      <Card title="Shift performance" icon="gauge">
+        Auto-generate OEE summaries with downtime breakdowns at end of shift.
+      </Card>
+      <Card title="Quality defect analysis" icon="magnifying-glass">
+        Identify defect patterns across lines, shifts, and operators.
+      </Card>
+      <Card title="Maintenance scheduling" icon="wrench">
+        Flag overdue equipment maintenance by criticality.
+      </Card>
+    </CardGroup>
+
+    <Card title="Explore manufacturing use cases" icon="arrow-right" href="/use-cases/manufacturing" />
+  </Tab>
+
+  <Tab title="Customer service" icon="headset">
+    Draft replies, classify tickets, and surface customer insights with agents that connect to your support tools and customer data.
+
+    <CardGroup cols={2}>
+      <Card title="Email reply drafting" icon="envelope">
+        Read incoming emails and draft context-aware, on-brand responses.
+      </Card>
+      <Card title="Ticket classification" icon="tag">
+        Auto-tag tickets by category, priority, and product area.
+      </Card>
+      <Card title="Customer history" icon="user">
+        Consolidate interactions into a single customer profile.
+      </Card>
+      <Card title="Escalation analysis" icon="triangle-exclamation">
+        Identify systemic issues driving repeat escalations.
+      </Card>
+    </CardGroup>
+
+    <Card title="Explore customer service use cases" icon="arrow-right" href="/use-cases/customer-service" />
+  </Tab>
+
+  <Tab title="Insurance" icon="shield-halved">
+    Streamline claims intake, estimate reserves, and detect fraud patterns with agents that handle regulated workflows.
+
+    <CardGroup cols={2}>
+      <Card title="Claims intake" icon="file-lines">
+        Extract data from submissions and route claims to the right handler.
+      </Card>
+      <Card title="Reserve estimation" icon="calculator">
+        Calculate initial reserves based on comparable historical claims.
+      </Card>
+      <Card title="Fraud detection" icon="magnifying-glass">
+        Score claims against known fraud indicators.
+      </Card>
+      <Card title="Document classification" icon="folder-open">
+        Identify and categorize uploaded claim documents.
+      </Card>
+    </CardGroup>
+
+    <Card title="Explore insurance use cases" icon="arrow-right" href="/use-cases/insurance" />
+  </Tab>
+
+  <Tab title="HR" icon="users">
+    Screen candidates, automate onboarding, and answer policy questions with agents that know your people data and policies.
+
+    <CardGroup cols={2}>
+      <Card title="Resume screening" icon="file-user">
+        Parse applications and score candidates against job requirements.
+      </Card>
+      <Card title="Onboarding automation" icon="list-check">
+        Generate personalized checklists by role, department, and location.
+      </Card>
+      <Card title="Policy Q&A" icon="circle-question">
+        Answer employee questions with citations from actual policy documents.
+      </Card>
+      <Card title="Attrition analysis" icon="chart-line">
+        Identify turnover patterns by team, tenure, and engagement signals.
+      </Card>
+    </CardGroup>
+
+    <Card title="Explore HR use cases" icon="arrow-right" href="/use-cases/hr" />
+  </Tab>
+
+  <Tab title="Retail" icon="store">
+    Manage inventory, analyze promotions, and optimize product assortment with agents that connect to your POS and merchandising data.
+
+    <CardGroup cols={2}>
+      <Card title="Restock recommendations" icon="boxes-stacked">
+        Monitor stock levels and suggest reorders based on sell-through rates.
+      </Card>
+      <Card title="Promotion analysis" icon="chart-bar">
+        Measure revenue lift, margin impact, and cannibalization.
+      </Card>
+      <Card title="Product performance" icon="ranking-star">
+        Rank SKUs by contribution margin and flag underperformers.
+      </Card>
+      <Card title="Store benchmarking" icon="scale-balanced">
+        Compare locations on sales, conversion, and inventory turns.
+      </Card>
+    </CardGroup>
+
+    <Card title="Explore retail use cases" icon="arrow-right" href="/use-cases/retail" />
+  </Tab>
+
+  <Tab title="Logistics" icon="truck">
+    Optimize routes, track shipments, and manage delivery exceptions with agents that connect to your TMS and carrier data.
+
+    <CardGroup cols={2}>
+      <Card title="Route efficiency" icon="route">
+        Compare planned vs. actual routes and identify waste.
+      </Card>
+      <Card title="Exception management" icon="triangle-exclamation">
+        Detect delays and at-risk shipments across carriers automatically.
+      </Card>
+      <Card title="Carrier benchmarking" icon="scale-balanced">
+        Track on-time rates, damage claims, and cost per shipment by carrier.
+      </Card>
+      <Card title="Capacity planning" icon="chart-line">
+        Forecast volume by lane and identify tight capacity.
+      </Card>
+    </CardGroup>
+
+    <Card title="Explore logistics use cases" icon="arrow-right" href="/use-cases/logistics" />
+  </Tab>
+</Tabs>
+
+---
+
+## How to get started
+
+<Steps>
+
+<Step title="Pick an industry" icon="compass">
+  Choose the industry tab above that matches your team's domain. Each page includes concrete agent and skill examples you can use as a starting point.
+</Step>
+
+<Step title="Build your first agent" icon="robot">
+  Define a custom agent with the role, goal, and behavioral guidelines that match your use case. See [custom agents](/concepts/agents/custom-agents) for how.
+</Step>
+
+<Step title="Add skills" icon="wand-magic-sparkles">
+  Write procedural instructions for the tasks your agent should perform. See [skills](/concepts/agents/skills) for the format.
+</Step>
+
+<Step title="Automate" icon="clock">
+  Chain skills into [playbooks](/concepts/playbooks/what-is-a-playbook) that run on a schedule — reports, alerts, and workflows that work without manual effort.
+</Step>
+
+</Steps>

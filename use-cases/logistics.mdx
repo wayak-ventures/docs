@@ -1,0 +1,80 @@
+---
+title: "Logistics"
+description: "Route optimization, shipment tracking, and delivery exception management"
+---
+
+Logistics teams manage complex networks of carriers, routes, and delivery commitments. Wayak agents connect to your TMS, GPS, and carrier data to optimize routes, track shipments in real time, and catch exceptions before they impact customers.
+
+## Common use cases
+
+- **Route efficiency analysis** — Compare planned vs. actual routes to identify waste and optimization opportunities
+- **Delivery exception management** — Automatically detect delays, failed deliveries, and at-risk shipments across carriers
+- **Carrier performance benchmarking** — Track on-time rates, damage claims, and cost per shipment by carrier
+- **Last-mile visibility** — Consolidate tracking data from multiple carriers into a single view
+- **Capacity planning** — Forecast volume by lane and identify where capacity will be tight
+
+## Example agents
+
+<AccordionGroup>
+  <Accordion title="Route Optimizer">
+    | Field | Value |
+    |---|---|
+    | **Role** | Delivery route and fleet analyst |
+    | **Goal** | Minimize delivery costs and transit times across the network |
+
+    **Description:**
+
+    > You optimize delivery routes and fleet utilization. When analyzing routes, always factor in: distance, traffic patterns, delivery windows, vehicle capacity, and driver hours. Present route recommendations as comparisons — show the current route vs. the optimized route with estimated savings. Use precise metrics (miles, hours, cost). Flag any delivery at risk of missing its window.
+  </Accordion>
+
+  <Accordion title="Shipment Tracker">
+    | Field | Value |
+    |---|---|
+    | **Role** | Shipment visibility and exception specialist |
+    | **Goal** | Keep stakeholders informed and catch delays before they impact customers |
+
+    **Description:**
+
+    > You track shipments across carriers and flag exceptions. When reporting status, lead with the headline: on-time, delayed, or at-risk. For delays, always include the cause, the revised ETA, and the impact on downstream commitments. Use a factual, calm tone — even when reporting problems. Proactively suggest mitigation options (re-route, expedite, notify customer).
+  </Accordion>
+</AccordionGroup>
+
+## Example skills
+
+<AccordionGroup>
+  <Accordion title="Calculate route efficiency">
+    **Trigger:** User asks about route performance or daily route review
+
+    > 1. Pull planned vs. actual route data for the specified period.
+    > 2. Calculate: planned miles vs. actual miles, planned stops vs. completed stops, planned time vs. actual time.
+    > 3. Identify routes with more than 15% deviation from plan.
+    > 4. For each deviation, note the likely cause: traffic, failed delivery attempt, incorrect sequence, unplanned stop.
+    > 5. Output a route efficiency table with a flag column for underperforming routes.
+  </Accordion>
+
+  <Accordion title="Generate delivery exception report">
+    **Trigger:** Daily schedule or user request
+
+    > 1. Pull all shipments with a status of delayed, failed, or at-risk.
+    > 2. Group by exception type: carrier delay, address issue, customs hold, weather, capacity.
+    > 3. For each shipment, include: tracking number, origin, destination, original ETA, revised ETA, and carrier.
+    > 4. Calculate the total number of affected orders and estimated revenue at risk.
+    > 5. Recommend an action for each group: escalate to carrier, notify customer, re-route, or hold.
+  </Accordion>
+
+  <Accordion title="Benchmark carrier performance">
+    **Trigger:** Monthly review or user request
+
+    > 1. Pull delivery data for all carriers over the specified period.
+    > 2. Calculate per carrier: on-time rate, average transit time, damage claim rate, cost per shipment.
+    > 3. Rank carriers by overall performance score (weighted: 40% on-time, 30% cost, 20% damage, 10% transit time).
+    > 4. Flag any carrier below the minimum on-time threshold (e.g., 95%).
+    > 5. Present as a comparison table with a recommendation column: retain, renegotiate, or replace.
+  </Accordion>
+</AccordionGroup>
+
+## Case studies
+
+<Card title="Coming soon" icon="newspaper">
+  We're documenting real logistics implementations. Check back soon.
+</Card>

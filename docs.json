@@ -61,7 +61,8 @@
               "concepts/agents/index",
               "concepts/agents/custom-agents",
               "concepts/agents/app-integrations",
-              "concepts/agents/skills"
+              "concepts/agents/skills",
+              "concepts/agents/examples"
             ]
           },
           {
@@ -79,7 +80,15 @@
         "groups": [
           {
             "group": "Use cases",
-            "pages": ["use-cases/index"]
+            "pages": [
+              "use-cases/index",
+              "use-cases/manufacturing",
+              "use-cases/customer-service",
+              "use-cases/insurance",
+              "use-cases/hr",
+              "use-cases/retail",
+              "use-cases/logistics"
+            ]
           }
         ]
       },
