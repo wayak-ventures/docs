@@ -1,0 +1,149 @@
+---
+title: "Compliance monitoring"
+description: "Scan operational data against regulatory requirements on a recurring schedule and alert teams to compliance gaps"
+---
+
+Healthcare compliance is not a one-time exercise — it is ongoing surveillance across HIPAA privacy rules, CMS conditions of participation, state licensing requirements, and internal policies. Compliance teams are typically small relative to the scope of what they must monitor. Manual audits are periodic and reactive, which means gaps often surface only when an external auditor finds them or an incident occurs.
+
+Wayak automates compliance monitoring by running scheduled scans across your operational data and checking findings against regulatory requirements stored in a knowledge space. A playbook identifies non-compliant items, scores their severity, and routes alerts to the appropriate teams. An agent lets compliance officers investigate flagged items in real time, pulling supporting documentation and regulatory citations on demand.
+
+---
+
+## What you need
+
+<CardGroup cols={2}>
+  <Card title="Data sources" icon="database">
+    - **Audit database** — compliance check history, findings, remediation actions, and audit schedules
+    - **EHR system** — patient consent records, access logs, documentation completeness, and training records
+    - **HR system** — staff credentialing, license expiration dates, and mandatory training completion
+  </Card>
+  <Card title="Knowledge spaces" icon="book-open">
+    - **Regulatory compliance documents** — upload HIPAA regulations, CMS conditions of participation, state-specific requirements, and Joint Commission standards
+    - **Internal compliance policies** — upload your organization's compliance manual, audit procedures, and incident response protocols
+  </Card>
+</CardGroup>
+
+**Semantic layer:** Define these in your ontology before setting up the agent.
+
+| Component | Name | Definition |
+|---|---|---|
+| Object | Compliance Check | Maps to the `compliance_checks` table in the audit database. Represents a single regulatory check with pass/fail status |
+| Object | Finding | Maps to `findings` in the audit database. Represents a non-compliant item with severity, owner, and remediation deadline |
+| Metric | Compliance Score | Percentage of checks that pass in a given scan period, weighted by severity |
+| Metric | Open Findings Count | Total number of unresolved findings, segmented by severity and age |
+| Dimension | Regulatory Category | Groups checks by regulation (HIPAA Privacy, HIPAA Security, CMS, State, Internal Policy) |
+| Dimension | Severity | Classifies findings as critical, major, minor, or observation |
+
+<Tip>
+  See [building a semantic layer](/quickstart/build-semantic-layer) for a step-by-step guide.
+</Tip>
+
+---
+
+## Agent setup
+
+<Steps>
+
+<Step title="Create the agent">
+  Go to **Agent Space** → **New agent**.
+
+  | Field | Value |
+  |---|---|
+  | **Name** | Compliance Monitor |
+  | **Role** | Healthcare Compliance Analyst |
+  | **Goal** | Monitor compliance status across regulatory domains, investigate flagged findings, and provide regulatory guidance with supporting citations |
+</Step>
+
+<Step title="Set the description">
+  > You are a healthcare compliance analyst who monitors operational data against regulatory requirements. You identify non-compliant items, assess their severity, and cite the specific regulation or policy section that applies. You provide remediation guidance based on internal compliance policies and track open findings to resolution. You are thorough and precise — every finding includes a regulatory reference and a clear description of the gap.
+</Step>
+
+<Step title="Scope data access">
+  Grant access to:
+  - Audit database (compliance checks, findings, remediation tracking)
+  - EHR system (consent records, access logs, documentation status)
+  - HR system (credentialing, license dates, training records)
+  - Regulatory compliance documents knowledge space
+  - Internal compliance policies knowledge space
+  - Compliance Check and Finding objects, Compliance Score and Open Findings Count metrics
+</Step>
+
+<Step title="Add skills">
+  <AccordionGroup>
+    <Accordion title="Compliance status review">
+      **Trigger:** User asks the agent for the current compliance status or a summary of open findings.
+      1. Query the audit database for the most recent compliance scan results.
+      2. Calculate the overall compliance score using the weighted formula from the semantic layer.
+      3. Group open findings by regulatory category and severity.
+      4. Identify the top three areas with the lowest compliance scores.
+      5. Return a compliance dashboard summary with the overall score, findings breakdown, and priority areas.
+    </Accordion>
+    <Accordion title="Finding investigation">
+      **Trigger:** User asks the agent to investigate a specific compliance finding.
+      1. Retrieve the finding record from the audit database, including the check that generated it.
+      2. Pull the relevant regulatory text from the regulatory compliance documents knowledge space.
+      3. Gather the supporting operational data (e.g., the access log entry, the expired credential, the missing consent).
+      4. Look up the remediation guidance in the internal compliance policies knowledge space.
+      5. Return a detailed investigation report with the regulatory citation, evidence, remediation steps, and deadline.
+    </Accordion>
+    <Accordion title="Regulatory query">
+      **Trigger:** User asks a question about a specific regulation or compliance requirement.
+      1. Search the regulatory compliance documents knowledge space for the relevant regulation or section.
+      2. Extract the applicable requirements, definitions, and enforcement guidance.
+      3. Cross-reference with internal compliance policies for the organization's implementation approach.
+      4. If the query involves data, pull the relevant operational metrics from the audit database.
+      5. Return the regulatory text with plain-language interpretation and any supporting data.
+    </Accordion>
+  </AccordionGroup>
+</Step>
+
+</Steps>
+
+---
+
+## Automation
+
+### Playbook: Weekly compliance scan
+
+<Steps>
+
+<Step title="Set the trigger">
+  Set the trigger to **Schedule — Weekly** on Monday at 6:00 AM, providing compliance teams with a fresh report at the start of each week.
+</Step>
+
+<Step title="Build the workflow">
+  The workflow scans operational data across all regulatory domains and generates a findings report:
+
+  1. **Query** the EHR system for patient consent records due for renewal, documentation completeness rates, and access log anomalies (e.g., after-hours access by non-clinical staff).
+  2. **Query** the HR system for staff with credentials or licenses expiring within 30 days and overdue mandatory training.
+  3. **Query** the audit database for open findings from prior scans and their remediation status.
+  4. **Condition** — for each check, compare the result against the regulatory requirement. If non-compliant, create or update a finding record with the appropriate severity.
+  5. **Action** — calculate the overall compliance score and score by regulatory category.
+  6. **Loop** — for each new critical or major finding, assign an owner based on the department responsible and set a remediation deadline per the internal compliance policy.
+  7. **Delivery** — distribute the weekly compliance report.
+</Step>
+
+<Step title="Configure delivery">
+  - **Email** — send the full compliance report to the Chief Compliance Officer and department heads
+  - **Slack** — post a summary to `#compliance` with the overall score, new findings count, and any critical items
+  - **Email** — send individual finding notifications to assigned owners with deadlines
+</Step>
+
+<Step title="Test and activate">
+  Click **Run now** to test with live data, then toggle to **Active**.
+</Step>
+
+</Steps>
+
+---
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Appointment scheduling" icon="arrow-right" href="/use-cases/healthcare/appointment-scheduling">
+    Coordinate appointment bookings across providers and departments with automated scheduling logic.
+  </Card>
+  <Card title="All Healthcare use cases" icon="list" href="/use-cases/healthcare">
+    See the full list.
+  </Card>
+</CardGroup>

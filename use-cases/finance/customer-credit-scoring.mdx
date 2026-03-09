@@ -1,0 +1,154 @@
+---
+title: "Customer credit scoring"
+description: "Score customers using a composite credit model that blends internal history with bureau data for faster, more consistent decisions"
+---
+
+Credit decisions depend on a clear, consistent view of customer creditworthiness. But when scoring relies on manual review of spreadsheets, inconsistent weighting of factors, and delayed bureau data pulls, the result is slow turnaround times and scoring variability across analysts. High-value customers wait too long, and risk assessments diverge depending on who reviews the file.
+
+Wayak solves this by running a Python-based scoring model inside a playbook that pulls data from your CRM, core banking system, and credit bureau API, then computes a composite score using configurable weights. An agent gives relationship managers instant access to scores and the factors behind them, so credit conversations are backed by data rather than gut feel.
+
+---
+
+## What you need
+
+<CardGroup cols={2}>
+  <Card title="Data sources" icon="database">
+    - **CRM** — customer demographics, relationship tenure, product holdings, and interaction history
+    - **Core banking system** — account balances, deposit patterns, loan repayment history, and overdraft frequency
+    - **Credit bureau API** — external credit scores, trade lines, delinquency history, and public records
+  </Card>
+  <Card title="Knowledge spaces" icon="book-open">
+    - **Credit policy manual** — upload your internal credit scoring methodology, factor weights, override rules, and decision thresholds
+    - **Product eligibility guidelines** — upload criteria for each product tier (premium, standard, basic) based on score ranges
+  </Card>
+</CardGroup>
+
+**Semantic layer:** Define these in your ontology before setting up the agent.
+
+| Component | Name | Definition |
+|---|---|---|
+| Object | Customer | Maps to the `customers` table in the CRM. Represents a current or prospective banking client |
+| Object | Credit Profile | Maps to `credit_profiles` combining internal and bureau data. Represents a customer's aggregated credit picture |
+| Metric | Composite Credit Score | Weighted average of bureau score (40%), internal repayment score (30%), deposit stability score (20%), and relationship score (10%) |
+| Metric | Default Probability | Estimated likelihood of 90-day delinquency based on the composite score's historical calibration |
+| Dimension | Customer Segment | Groups customers by segment (retail, small business, commercial, private banking) |
+| Dimension | Score Band | Classifies customers into A (750+), B (650-749), C (550-649), and D (<550) based on composite score |
+
+<Tip>
+  See [building a semantic layer](/quickstart/build-semantic-layer) for a step-by-step guide.
+</Tip>
+
+---
+
+## Agent setup
+
+<Steps>
+
+<Step title="Create the agent">
+  Go to **Agent Space** → **New agent**.
+
+  | Field | Value |
+  |---|---|
+  | **Name** | Credit Analyst |
+  | **Role** | Customer Credit Scoring Specialist |
+  | **Goal** | Provide composite credit scores for customers, explain score factors, and assess product eligibility based on the credit policy |
+</Step>
+
+<Step title="Set the description">
+  > You are a credit scoring specialist who combines internal banking data with bureau information to produce composite credit assessments. You explain score components clearly, citing the specific factors that raise or lower a customer's score. You reference the credit policy manual when recommending product eligibility tiers. You present scores and probabilities as decision support — you never approve or deny credit directly.
+</Step>
+
+<Step title="Scope data access">
+  Grant access to:
+  - CRM (customer profiles, interaction history)
+  - Core banking system (accounts, repayment history, deposit patterns)
+  - Credit bureau API (scores, trade lines, delinquencies)
+  - Credit policy manual knowledge space
+  - Product eligibility guidelines knowledge space
+  - Customer and Credit Profile objects, Composite Credit Score and Default Probability metrics
+</Step>
+
+<Step title="Add skills">
+  <AccordionGroup>
+    <Accordion title="Customer credit assessment">
+      **Trigger:** User asks the agent to score a specific customer or pull their credit profile.
+      1. Retrieve the customer's demographic and relationship data from the CRM.
+      2. Pull account history, repayment records, and deposit patterns from the core banking system.
+      3. Fetch the latest bureau score, trade lines, and delinquency history from the credit bureau API.
+      4. Compute the composite credit score using the weighted formula defined in the semantic layer.
+      5. Map the composite score to a score band and default probability.
+      6. Return a structured credit profile showing the composite score, each component score, the score band, default probability, and top contributing factors.
+    </Accordion>
+    <Accordion title="Product eligibility check">
+      **Trigger:** User asks whether a customer qualifies for a specific product or tier.
+      1. Retrieve or compute the customer's composite credit score.
+      2. Look up the eligibility thresholds for the requested product in the product eligibility guidelines knowledge space.
+      3. Compare the customer's score band, income, and relationship tenure against the product requirements.
+      4. Identify any disqualifying factors (e.g., recent delinquency, insufficient tenure).
+      5. Return an eligibility determination with the matched criteria, any gaps, and alternative product suggestions if the customer does not qualify.
+    </Accordion>
+    <Accordion title="Score factor deep dive">
+      **Trigger:** User asks why a customer received a particular score or what is driving a score change.
+      1. Pull the customer's current and prior composite credit scores.
+      2. Break down the change in each component (bureau, repayment, deposit stability, relationship).
+      3. Identify the largest positive and negative contributors.
+      4. Reference the credit policy manual for the applicable scoring rules.
+      5. Return a factor analysis showing each component's contribution, trend direction, and policy context.
+    </Accordion>
+  </AccordionGroup>
+</Step>
+
+</Steps>
+
+---
+
+## Automation
+
+### Playbook: Monthly credit score refresh
+
+<Steps>
+
+<Step title="Set the trigger">
+  Set the trigger to **Schedule — Monthly** on the 1st of each month to refresh scores for the entire customer portfolio.
+</Step>
+
+<Step title="Build the workflow">
+  The workflow recomputes composite credit scores for all active customers and flags significant changes:
+
+  1. **Query** all active customers from the CRM with their current product holdings and segment classification.
+  2. **Query** account balances, repayment history, and deposit pattern data from the core banking system.
+  3. **Query** the latest bureau scores and trade line data from the credit bureau API.
+  4. **Python code block** — compute the composite credit score for each customer. The code applies the weighted formula (bureau 40%, repayment 30%, deposit stability 20%, relationship 10%), maps each customer to a score band, and calculates the month-over-month score change. Customers with score changes exceeding a configurable threshold are flagged for review.
+
+  <Info>
+    The **scoring computation** step uses a Python code block to calculate the weighted composite score, assign score bands, and detect significant month-over-month changes. You can customize the component weights, score band boundaries, and change-detection threshold.
+  </Info>
+
+  5. **Condition** — if any customer's score band changed (e.g., from B to C), flag them for relationship manager outreach.
+  6. **Action** — update the `credit_profiles` table with the new scores, bands, and refresh timestamp.
+  7. **Delivery** — distribute score change reports.
+</Step>
+
+<Step title="Configure delivery">
+  - **Email** — send each relationship manager a list of their customers with score band changes
+  - **Slack** — post a summary to `#credit-risk` with the count of upgrades, downgrades, and overall portfolio score distribution
+</Step>
+
+<Step title="Test and activate">
+  Click **Run now** to test with live data, then toggle to **Active**.
+</Step>
+
+</Steps>
+
+---
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Regulatory reporting" icon="arrow-right" href="/use-cases/finance/regulatory-reporting">
+    Automate the compilation of regulatory submissions from your transaction data and compliance documents.
+  </Card>
+  <Card title="All Finance & Banking use cases" icon="list" href="/use-cases/finance">
+    See the full list.
+  </Card>
+</CardGroup>
