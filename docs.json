@@ -80,15 +80,117 @@
         "tab": "Use cases",
         "groups": [
           {
-            "group": "Use cases",
+            "group": "Overview",
+            "pages": ["use-cases/index"]
+          },
+          {
+            "group": "Manufacturing",
             "pages": [
-              "use-cases/index",
-              "use-cases/manufacturing",
-              "use-cases/customer-service",
-              "use-cases/insurance",
-              "use-cases/hr",
-              "use-cases/retail",
-              "use-cases/logistics"
+              "use-cases/manufacturing/index",
+              "use-cases/manufacturing/work-order-cost-tracking",
+              "use-cases/manufacturing/shift-performance-reporting",
+              "use-cases/manufacturing/quality-defect-analysis",
+              "use-cases/manufacturing/maintenance-scheduling",
+              "use-cases/manufacturing/material-usage-variance"
+            ]
+          },
+          {
+            "group": "Customer service",
+            "pages": [
+              "use-cases/customer-service/index",
+              "use-cases/customer-service/email-reply-drafting",
+              "use-cases/customer-service/ticket-classification",
+              "use-cases/customer-service/customer-history-lookup",
+              "use-cases/customer-service/escalation-pattern-analysis",
+              "use-cases/customer-service/sla-monitoring"
+            ]
+          },
+          {
+            "group": "Insurance",
+            "pages": [
+              "use-cases/insurance/index",
+              "use-cases/insurance/claims-intake-automation",
+              "use-cases/insurance/reserve-estimation",
+              "use-cases/insurance/fraud-pattern-detection",
+              "use-cases/insurance/document-classification",
+              "use-cases/insurance/policy-coverage-verification"
+            ]
+          },
+          {
+            "group": "HR",
+            "pages": [
+              "use-cases/hr/index",
+              "use-cases/hr/resume-screening",
+              "use-cases/hr/onboarding-automation",
+              "use-cases/hr/policy-qa",
+              "use-cases/hr/interview-scheduling",
+              "use-cases/hr/attrition-analysis"
+            ]
+          },
+          {
+            "group": "Retail",
+            "pages": [
+              "use-cases/retail/index",
+              "use-cases/retail/restock-recommendations",
+              "use-cases/retail/promotion-performance",
+              "use-cases/retail/product-assortment-optimization",
+              "use-cases/retail/price-elasticity-monitoring",
+              "use-cases/retail/store-benchmarking"
+            ]
+          },
+          {
+            "group": "Logistics",
+            "pages": [
+              "use-cases/logistics/index",
+              "use-cases/logistics/route-efficiency-analysis",
+              "use-cases/logistics/delivery-exception-management",
+              "use-cases/logistics/carrier-benchmarking",
+              "use-cases/logistics/last-mile-visibility",
+              "use-cases/logistics/capacity-planning"
+            ]
+          },
+          {
+            "group": "Finance & Banking",
+            "pages": [
+              "use-cases/finance/index",
+              "use-cases/finance/loan-application-processing",
+              "use-cases/finance/portfolio-risk-monitoring",
+              "use-cases/finance/regulatory-reporting",
+              "use-cases/finance/transaction-anomaly-detection",
+              "use-cases/finance/customer-credit-scoring"
+            ]
+          },
+          {
+            "group": "Healthcare",
+            "pages": [
+              "use-cases/healthcare/index",
+              "use-cases/healthcare/patient-intake-automation",
+              "use-cases/healthcare/clinical-documentation",
+              "use-cases/healthcare/compliance-monitoring",
+              "use-cases/healthcare/appointment-scheduling",
+              "use-cases/healthcare/medical-coding-review"
+            ]
+          },
+          {
+            "group": "Energy & Utilities",
+            "pages": [
+              "use-cases/energy/index",
+              "use-cases/energy/asset-health-monitoring",
+              "use-cases/energy/demand-forecasting",
+              "use-cases/energy/outage-management",
+              "use-cases/energy/regulatory-compliance-reporting",
+              "use-cases/energy/energy-consumption-optimization"
+            ]
+          },
+          {
+            "group": "Real Estate",
+            "pages": [
+              "use-cases/real-estate/index",
+              "use-cases/real-estate/tenant-screening",
+              "use-cases/real-estate/lease-management",
+              "use-cases/real-estate/maintenance-request-tracking",
+              "use-cases/real-estate/occupancy-optimization",
+              "use-cases/real-estate/property-financial-reporting"
             ]
           }
         ]

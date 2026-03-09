@@ -1,0 +1,139 @@
+---
+title: "Ticket classification"
+description: "Automatically categorize, prioritize, and tag incoming support tickets in real time"
+---
+
+Manual ticket classification is slow, inconsistent, and prone to error. One agent tags a billing question as "account," another tags the same issue as "payment." Priorities get assigned based on gut feel rather than data. The result is misrouted tickets, unreliable reporting, and SLA breaches that could have been prevented with accurate triage.
+
+This use case deploys an event-triggered playbook that classifies every new ticket the moment it arrives. The playbook reads the ticket subject and body, assigns a category, priority, and product tag, and updates the record in your helpdesk — all without human intervention. Edge cases like legal mentions or data privacy concerns get auto-escalated to the right queue.
+
+---
+
+## What you need
+
+<CardGroup cols={2}>
+  <Card title="Data sources" icon="database">
+    - **Helpdesk system** — Ticket records with subject, body, status, tags, and priority fields that can be written back via API
+    - **CRM system** — Customer account details for priority context (enterprise customers may receive elevated priority)
+  </Card>
+  <Card title="Knowledge spaces" icon="book-open">
+    - **Classification taxonomy** — Upload your category definitions, priority criteria, and product/feature area list
+    - **Escalation policies** — Rules for when a ticket should bypass normal triage (legal, security, VIP)
+  </Card>
+</CardGroup>
+
+**Semantic layer:** Define these in your ontology before setting up the agent.
+
+| Component | Name | Definition |
+|---|---|---|
+| Object | Ticket | Maps to the helpdesk ticket table. Represents a support request with category, priority, and tags |
+| Object | Customer | Maps to the CRM account table. Includes account tier for priority elevation rules |
+| Metric | Classification Accuracy | Percentage of auto-classified tickets where the category was not changed by an agent within 24 hours |
+| Metric | Triage Time | Seconds between ticket creation and classification completion |
+| Dimension | Category | Predefined categories: billing, technical, shipping, returns, account, other |
+| Dimension | Priority | Low (informational), medium (action needed), high (revenue impact or SLA risk) |
+
+<Tip>
+  See [building a semantic layer](/quickstart/build-semantic-layer) for a step-by-step guide.
+</Tip>
+
+---
+
+## Agent setup
+
+<Steps>
+
+<Step title="Create the agent">
+  Go to **Agent Space** > **New agent**.
+
+  | Field | Value |
+  |---|---|
+  | **Name** | Ticket Triage Agent |
+  | **Role** | Support ticket classification specialist |
+  | **Goal** | Accurately classify and route every incoming ticket within seconds |
+</Step>
+
+<Step title="Set the description">
+  > You classify incoming support tickets. Read the subject and body carefully. Assign exactly one category from the approved taxonomy — never invent new categories. Set priority based on business impact: high if there is revenue at risk or an SLA in danger, medium if action is required, low if informational. Tag with the relevant product or feature area. If the ticket mentions legal action, compliance, or data privacy, auto-escalate to the legal queue regardless of other classifications. Be consistent — the same type of issue should always get the same classification.
+</Step>
+
+<Step title="Scope data access">
+  Grant access to:
+  - Helpdesk system data source (ticket records)
+  - CRM system data source (customer accounts for tier-based priority)
+  - Classification taxonomy knowledge space
+  - Escalation policies knowledge space
+  - Ticket and Customer objects in the semantic layer
+</Step>
+
+<Step title="Add skills">
+  <AccordionGroup>
+    <Accordion title="Classify and tag ticket">
+      **Trigger:** New ticket created in the helpdesk
+
+      1. Read the ticket subject and body text.
+      2. Classify the ticket into one of the predefined categories: billing, technical, shipping, returns, account, or other.
+      3. Check the customer's account tier in the CRM — elevate priority for enterprise accounts.
+      4. Assign a priority: low (informational), medium (action needed), or high (revenue impact or SLA risk).
+      5. Tag the ticket with the relevant product or feature area.
+      6. If the ticket mentions legal action, compliance, or data privacy, override all other assignments and route to the legal queue.
+      7. Update the ticket record in the helpdesk with category, priority, and tags.
+    </Accordion>
+    <Accordion title="Reclassify ticket on update">
+      **Trigger:** Ticket receives a new customer reply that changes the nature of the issue
+
+      1. Read the new customer reply in the context of the full ticket thread.
+      2. Determine if the issue type has changed from the original classification.
+      3. If the issue has shifted, update the category and priority accordingly.
+      4. Add an internal note explaining the reclassification reason.
+      5. If the new priority is higher than the original, notify the assigned agent.
+    </Accordion>
+  </AccordionGroup>
+</Step>
+
+</Steps>
+
+---
+
+## Automation
+
+### Playbook: Real-time ticket classification
+
+<Steps>
+
+<Step title="Set the trigger">
+  Set the playbook to trigger on a new ticket creation event from the helpdesk system API.
+</Step>
+
+<Step title="Build the workflow">
+  The playbook reads the new ticket, classifies it, and updates the helpdesk record — all within seconds of ticket creation.
+
+  1. **Query step** — Pull the new ticket's subject, body, and customer email.
+  2. **Query step** — Look up the customer in the CRM by email to get account tier.
+  3. **AI step** — Classify the ticket using the taxonomy from the knowledge space. Output: category, priority, product tag.
+  4. **Condition step** — If keywords match the escalation policy (legal, compliance, data privacy), route to the legal queue.
+  5. **Action step** — Write the category, priority, and tags back to the helpdesk ticket via API.
+</Step>
+
+<Step title="Configure delivery">
+  No separate delivery needed — the ticket is updated in place. For high-priority tickets, send a Slack notification to the #support-urgent channel with the ticket number and category.
+</Step>
+
+<Step title="Test and activate">
+  Click **Run now** to test with live data, then toggle to **Active**.
+</Step>
+
+</Steps>
+
+---
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Customer history lookup" icon="arrow-right" href="/use-cases/customer-service/customer-history-lookup">
+    Pull a complete customer profile from CRM and helpdesk data in seconds.
+  </Card>
+  <Card title="All customer service use cases" icon="list" href="/use-cases/customer-service">
+    See the full list.
+  </Card>
+</CardGroup>
